@@ -14,6 +14,9 @@ jobs:
     name: Install, Test and Build Android
     runs-on: ubuntu-latest
 
+    environment:
+      name: Urban Property
+
     steps:
       # 1. Get project source code
       - name: Checkout Code
