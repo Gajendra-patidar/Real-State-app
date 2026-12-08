@@ -72,6 +72,7 @@ def enableProguardInReleaseBuilds = false
  * this variant is about 6MiB larger per architecture than default.
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+def appBuildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
 
 android {
     ndkVersion rootProject.ext.ndkVersion
@@ -80,12 +81,13 @@ android {
 
     namespace "com.realstate"
     defaultConfig {
-        applicationId "com.realstate"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
-    }
+    applicationId "com.realstate"
+    minSdkVersion rootProject.ext.minSdkVersion
+    targetSdkVersion rootProject.ext.targetSdkVersion
+
+    versionCode appBuildNumber
+    versionName "1.0.${appBuildNumber}"
+}
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
